@@ -71,19 +71,19 @@ Follow these steps to get the project running on your local machine.
     php artisan queue:listen
     ```
 
-For more details, see [CONTRIBUTING.md](.gemini/antigravity/brain/5ecfc85d-aa90-409e-a954-b92489d633b0/CONTRIBUTING.md).
+For more details, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 📦 Deployment
 
 We have detailed guides for deploying to production environments:
 
--   **General Production**: [Deployment Guide](.gemini/antigravity/brain/5ecfc85d-aa90-409e-a954-b92489d633b0/deployment.md)
--   **MGT Commerce**: [MGT Deployment Guide](.gemini/antigravity/brain/5ecfc85d-aa90-409e-a954-b92489d633b0/mgt_deployment.md)
+-   **General Production**: [Deployment Guide](DEPLOYMENT.md)
+-   **MGT Commerce**: [MGT Deployment Guide](MGT_DEPLOYMENT.md)
 
 ## 🤝 Contributing
 
-We welcome contributions! Please read our [Contributing Guidelines](.gemini/antigravity/brain/5ecfc85d-aa90-409e-a954-b92489d633b0/CONTRIBUTING.md) to get started.
+We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING.md) to get started.
 
 ## 🤖 For AI Agents
 
-If you are an AI agent working on this codebase, please refer to [AGENTS.md](.gemini/antigravity/brain/5ecfc85d-aa90-409e-a954-b92489d633b0/AGENTS.md) for context and architectural overview.
+If you are an AI agent working on this codebase, please refer to [AGENTS.md](AGENTS.md) for context and architectural overview.
