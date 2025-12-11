@@ -9,10 +9,9 @@ import Echo from 'laravel-echo';
 import Pusher from 'pusher-js';
 
 import { route as routeFn } from 'ziggy-js';
-import { Ziggy } from './ziggy';
 
 window.Pusher = Pusher;
-window.route = (name, params, absolute, config = Ziggy) => routeFn(name, params, absolute, config);
+
 
 window.Echo = new Echo({
     broadcaster: 'reverb',
@@ -34,6 +33,9 @@ createInertiaApp({
             import.meta.glob('./pages/**/*.tsx'),
         ),
     setup({ el, App, props }) {
+        // @ts-expect-error
+        window.route = (name, params, absolute, config = props.initialPage.props.ziggy) => routeFn(name, params, absolute, config);
+
         const root = createRoot(el);
 
         root.render(

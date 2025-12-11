@@ -1,4 +1,5 @@
 import { Participant, Vote } from '@/types';
+import { useEffect, useState, useRef } from 'react';
 
 interface Props {
     participants: Participant[];
@@ -7,41 +8,67 @@ interface Props {
 }
 
 export default function PokerTable({ participants, votes, isRevealed }: Props) {
+    const [countdown, setCountdown] = useState<number | null>(null);
+    const [showResults, setShowResults] = useState(false);
+
+    // We use a specific effect to handle the reveal transition
+    useEffect(() => {
+        if (isRevealed) {
+            // Start countdown
+            setCountdown(3);
+            setShowResults(false);
+
+            const timer = setInterval(() => {
+                setCountdown((prev) => {
+                    if (prev === null || prev <= 1) {
+                        clearInterval(timer);
+                        setShowResults(true);
+                        return null;
+                    }
+                    return prev - 1;
+                });
+            }, 1000);
+
+            return () => clearInterval(timer);
+        } else {
+            // Reset if cards are hidden
+            setCountdown(null);
+            setShowResults(false);
+        }
+    }, [isRevealed]);
+
     const getVote = (participantId: number) => {
         return votes.find((v) => v.participant_id === participantId);
     };
 
     return (
-        <div className="relative flex items-center justify-center w-full h-96 bg-green-800 rounded-full border-8 border-green-900 shadow-2xl">
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-green-900/20 font-bold text-6xl select-none">
-                POKER
-            </div>
+        <div className="relative flex items-center justify-center w-full h-96 bg-slate-200 rounded-3xl border-4 border-slate-300 shadow-xl overflow-hidden">
+            {/* Countdown Overlay */}
+            {countdown !== null && (
+                <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm animate-in fade-in duration-300">
+                    <span className="text-9xl font-black text-white drop-shadow-lg scale-150 animate-bounce">
+                        {countdown}
+                    </span>
+                </div>
+            )}
 
-            {/* Players positioned around the table would be complex to calculate dynamically perfectly, 
-                so for simplicity we will just render the cards in the center for now or use a grid layout in the parent.
-                Actually, let's just render the "Table" visual here and maybe put cards on it?
-                
-                Better approach for a simple responsive design:
-                Just render the table surface. The players are listed around it in the main layout.
-                Or render the cards ON the table.
-            */}
-
-            <div className="grid grid-cols-3 gap-4 p-8">
+            {/* Table Surface */}
+            <div className="grid grid-cols-3 gap-4 p-8 z-10">
                 {participants.map((participant) => {
                     const vote = getVote(participant.id);
                     return (
                         <div key={participant.id} className="flex flex-col items-center">
                             <div className={`
-                                w-16 h-24 rounded-lg border-2 flex items-center justify-center text-2xl font-bold shadow-md transition-all
+                                w-16 h-24 rounded-lg flex items-center justify-center text-2xl font-bold shadow-md transition-all
                                 ${vote
-                                    ? (isRevealed
-                                        ? 'bg-white text-black border-gray-300'
-                                        : 'bg-blue-600 border-blue-800')
-                                    : 'border-dashed border-green-600 bg-transparent'}
+                                    ? (showResults
+                                        ? 'bg-white text-gray-900 border-2 border-gray-200'
+                                        : 'bg-indigo-600 border-2 border-indigo-700')
+                                    : 'border-2 border-dashed border-slate-400 bg-slate-100'}
                             `}>
-                                {vote ? (isRevealed ? vote.value : '🃏') : ''}
+                                {vote ? (showResults ? vote.value : '') : ''}
                             </div>
-                            <span className="mt-2 text-white text-sm font-medium bg-black/30 px-2 py-1 rounded">
+                            <span className="mt-2 text-gray-700 text-sm font-medium bg-white/50 px-2 py-1 rounded">
                                 {participant.name}
                             </span>
                         </div>

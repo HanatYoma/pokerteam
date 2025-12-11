@@ -12,7 +12,26 @@ MGT servers typically use the following directory structure for applications:
 ### Database
 Create a new database and user for the application using your MGT Control Panel or via command line if you have root access.
 
-## 2. Deployment Steps
+## 2. Services & Ports (Required)
+
+To run this application successfully in an MGT container, you need **3 main components**:
+
+1.  **Web Server (Nginx + PHP-FPM)**
+    *   **Port**: 80 (HTTP) & 443 (HTTPS)
+    *   **Purpose**: Serves the React frontend and Laravel API.
+
+2.  **Database (MySQL)**
+    *   **Port**: 3306 (Internal)
+    *   **Purpose**: Stores users, rooms, and votes.
+
+3.  **WebSocket Server (Laravel Reverb)**
+    *   **Port**: 8080 (Internal or Exposed)
+    *   **Purpose**: Real-time updates for voting and reveals.
+    *   **Important**: For MGT, we recommend running Reverb on port 8080 internally and using Nginx to proxy traffic from port 443 (path `/app`) to it. This avoids firewall issues and handles SSL automatically.
+    
+    *If you see an error like `WebSocket connection to 'wss://localhost:8080...' failed`, it means your build is trying to connect to localhost instead of your public domain. You must set `VITE_REVERB_HOST` to your actual domain name.*
+
+## 3. Deployment Steps
 
 1.  **Connect to Server**:
     SSH into your server:

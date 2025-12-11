@@ -17,12 +17,12 @@ export default function VotingCards({ onVote, currentVote, disabled, cards = DEF
                     key={value}
                     onClick={() => onVote(value)}
                     disabled={disabled}
-                    variant={currentVote === value ? 'default' : 'outline'}
+                    variant={currentVote === value ? 'default' : 'secondary'}
                     className={`
-                        w-16 h-24 text-2xl font-bold rounded-xl shadow-md transition-all transform hover:-translate-y-1
+                        w-16 h-24 text-2xl font-bold rounded-xl shadow-sm transition-all transform hover:-translate-y-1
                         ${currentVote === value
-                            ? 'bg-blue-600 text-white border-blue-700 ring-2 ring-blue-400 ring-offset-2'
-                            : 'bg-white text-gray-800 hover:bg-gray-50 border-gray-200'}
+                            ? 'bg-indigo-600 text-white hover:bg-indigo-700 ring-4 ring-indigo-200'
+                            : 'bg-white text-gray-900 border-2 border-slate-200 hover:border-indigo-300 hover:bg-slate-50'}
                     `}
                 >
                     {value}
